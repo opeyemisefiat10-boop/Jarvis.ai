@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS AI</title>
+<style>
+* {box-sizing:border-box}
+body {
+  background:#020914;
+  color:#00d9ff;
+  font-family:Arial,sans-serif;
+  text-align:center;
+  padding:25px;
+}
+h1 {
+  margin-top:35px;
+  letter-spacing:6px;
+  text-shadow:0 0 15px #00d9ff;
+}
+.circle {
+  width:180px;
+  height:180px;
+  border:3px solid #00d9ff;
+  border-radius:50%;
+  margin:35px auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:65px;
+  box-shadow:0 0 30px #00d9ff;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse {
+  50% {box-shadow:0 0 55px #00d9ff}
+}
+button {
+  background:#00bce8;
+  color:#00101a;
+  border:0;
+  padding:15px 25px;
+  border-radius:30px;
+  font-weight:bold;
+  font-size:16px;
+  margin:8px;
+}
+#output {
+  border:1px solid #00d9ff;
+  border-radius:12px;
+  padding:18px;
+  min-height:65px;
+  margin-top:25px;
+}
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S</h1>
+<p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
+
+<div class="circle">◉</div>
+
+<h3 id="status">SYSTEM ONLINE</h3>
+
+<button onclick="startListening()">🎙 TALK TO JARVIS</button>
+
+<div id="output">Good day! I am JARVIS. How may I help you?</div>
+
+<script>
+function speak(text) {
+  document.getElementById("output").innerText = text;
+  let voice = new SpeechSynthesisUtterance(text);
+  voice.rate = 1;
+  speechSynthesis.speak(voice);
+}
+
+function startListening() {
+  const Speech = window.SpeechRecognition ||
+                 window.webkitSpeechRecognition;
+
+  if (!Speech) {
+    speak("Voice recognition is not supported in this browser.");
+    return;
+  }
+
+  const recognition = new Speech();
+  recognition.lang = "en-US";
+  recognition.start();
+
+  document.getElementById("status").innerText = "LISTENING...";
+
+  recognition.onresult = function(event) {
+    let command = event.results[0][0].transcript.toLowerCase();
+    document.getElementById("status").innerText = "PROCESSING...";
+    respond(command);
+  };
+
+  recognition.onerror = function() {
+    document.getElementById("status").innerText = "SYSTEM ONLINE";
+    speak("Sorry, I could not hear you. Please try again.");
+  };
+}
+
+function respond(command) {
+  let reply = "I am still learning that command.";
+
+  if (command.includes("hello") || command.includes("hi")) {
+    reply = "Hello sir. JARVIS is online and ready.";
+  } else if (command.includes("your name")) {
+    reply = "My name is JARVIS, your personal assistant.";
+  } else if (command.includes("time")) {
+    reply = "The time is " + new Date().toLocaleTimeString();
+  } else if (command.includes("date")) {
+    reply = "Today is " + new Date().toDateString();
+  } else if (command.includes("how are you")) {
+    reply = "All systems are running smoothly, sir.";
+  } else if (command.includes("thank you")) {
+    reply = "You are welcome, sir.";
+  } else if (command.includes("goodbye")) {
+    reply = "Goodbye sir. JARVIS standing by.";
+  }
+
+  speak(reply);
+  document.getElementById("status").innerText = "SYSTEM ONLINE";
+}
+</script>
+</body>
+</html>
